@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Complexity Checker</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: orange;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        width: 400px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+      }
+
+      .strength {
+        margin-top: 15px;
+        font-weight: bold;
+        text-align: center;
+        font-size: 18px;
+      }
+
+      ul {
+        margin-top: 15px;
+        list-style: none;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      .valid {
+        color: green;
+      }
+
+      .invalid {
+        color: red;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Password Complexity Checker</h2>
+
+      <input type="password" id="password" placeholder="Enter Password" />
+
+      <div class="strength" id="strength">Strength:</div>
+
+      <ul>
+        <li id="length">❌ At least 8 characters</li>
+        <li id="upper">❌ Uppercase letter</li>
+        <li id="lower">❌ Lowercase letter</li>
+        <li id="number">❌ Number</li>
+        <li id="special">❌ Special character</li>
+      </ul>
+    </div>
+
+    <script>
+      const passwordInput = document.getElementById("password");
+
+      passwordInput.addEventListener("input", () => {
+        const password = passwordInput.value;
+
+        const lengthCheck = password.length >= 8;
+        const upperCheck = /[A-Z]/.test(password);
+        const lowerCheck = /[a-z]/.test(password);
+        const numberCheck = /[0-9]/.test(password);
+        const specialCheck = /[^A-Za-z0-9]/.test(password);
+
+        updateRule("length", lengthCheck);
+        updateRule("upper", upperCheck);
+        updateRule("lower", lowerCheck);
+        updateRule("number", numberCheck);
+        updateRule("special", specialCheck);
+
+        let score = 0;
+
+        if (lengthCheck) score++;
+        if (upperCheck) score++;
+        if (lowerCheck) score++;
+        if (numberCheck) score++;
+        if (specialCheck) score++;
+
+        const strength = document.getElementById("strength");
+
+        if (score <= 2) {
+          strength.innerHTML = "Strength: Weak 🔴";
+          strength.style.color = "red";
+        } else if (score <= 4) {
+          strength.innerHTML = "Strength: Medium 🟡";
+          strength.style.color = "orange";
+        } else {
+          strength.innerHTML = "Strength: Strong 🟢";
+          strength.style.color = "green";
+        }
+      });
+
+      function updateRule(id, valid) {
+        const element = document.getElementById(id);
+
+        if (valid) {
+          element.innerHTML = "✅ " + element.textContent.substring(2);
+          element.className = "valid";
+        } else {
+          element.innerHTML = "❌ " + element.textContent.substring(2);
+          element.className = "invalid";
+        }
+      }
+    </script>
+  </body>
+</html>

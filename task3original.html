@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Strength checking tool</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #e6df2f, #55db08);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      /* Welcome Section */
+      .page-header {
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .page-header h1 {
+        color: white;
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+
+      .page-header p {
+        color: #e0e0e0;
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      .tagline {
+        margin-top: 8px;
+        color: #bdbdbd;
+        font-size: 0.95rem;
+      }
+
+      /* Password Checker Card */
+      .container {
+        background: white;
+        width: 420px;
+        max-width: 95%;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: #2b5876;
+      }
+
+      .strength {
+        text-align: center;
+        margin-top: 18px;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      ul {
+        list-style: none;
+        margin-top: 20px;
+      }
+
+      li {
+        margin: 10px 0;
+        font-size: 15px;
+      }
+
+      .valid {
+        color: green;
+      }
+
+      .invalid {
+        color: red;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page-header">
+      <h1>🔐 Password Strength Analyzer</h1>
+      <p>
+        Welcome! Let's check your password strength and ensure your accounts
+        stay secure.
+      </p>
+      <p class="tagline">
+        Real-time password analysis based on modern security standards.
+      </p>
+    </div>
+
+    <div class="container">
+      <h2>Password Complexity Checker</h2>
+
+      <input type="password" id="password" placeholder="Enter your password" />
+
+      <div class="strength" id="strength">Strength:</div>
+
+      <ul>
+        <li id="length">❌ At least 8 characters</li>
+        <li id="upper">❌ Uppercase letter</li>
+        <li id="lower">❌ Lowercase letter</li>
+        <li id="number">❌ Number</li>
+        <li id="special">❌ Special character</li>
+      </ul>
+    </div>
+
+    <script>
+      const passwordInput = document.getElementById("password");
+
+      passwordInput.addEventListener("input", function () {
+        const password = passwordInput.value;
+
+        const lengthCheck = password.length >= 8;
+        const upperCheck = /[A-Z]/.test(password);
+        const lowerCheck = /[a-z]/.test(password);
+        const numberCheck = /[0-9]/.test(password);
+        const specialCheck = /[^A-Za-z0-9]/.test(password);
+
+        updateRule("length", lengthCheck, "At least 8 characters");
+        updateRule("upper", upperCheck, "Uppercase letter");
+        updateRule("lower", lowerCheck, "Lowercase letter");
+        updateRule("number", numberCheck, "Number");
+        updateRule("special", specialCheck, "Special character");
+
+        let score = 0;
+
+        if (lengthCheck) score++;
+        if (upperCheck) score++;
+        if (lowerCheck) score++;
+        if (numberCheck) score++;
+        if (specialCheck) score++;
+
+        const strength = document.getElementById("strength");
+
+        if (password.length === 0) {
+          strength.innerHTML = "Strength:";
+          strength.style.color = "#000";
+        } else if (score <= 2) {
+          strength.innerHTML = "Strength: Weak 🔴";
+          strength.style.color = "red";
+        } else if (score <= 4) {
+          strength.innerHTML = "Strength: Medium 🟡";
+          strength.style.color = "orange";
+        } else {
+          strength.innerHTML = "Strength: Strong 🟢";
+          strength.style.color = "green";
+        }
+      });
+
+      function updateRule(id, valid, text) {
+        const element = document.getElementById(id);
+
+        if (valid) {
+          element.innerHTML = "✅ " + text;
+          element.className = "valid";
+        } else {
+          element.innerHTML = "❌ " + text;
+          element.className = "invalid";
+        }
+      }
+    </script>
+  </body>
+</html>
